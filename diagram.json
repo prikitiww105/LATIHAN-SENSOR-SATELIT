@@ -4,48 +4,15 @@
   "editor": "wokwi",
   "parts": [
     { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
-    {
-      "type": "wokwi-led",
-      "id": "led1",
-      "top": -22.8,
-      "left": -159.4,
-      "attrs": { "color": "red" }
-    },
-    {
-      "type": "wokwi-resistor",
-      "id": "r1",
-      "top": 51.95,
-      "left": -163.2,
-      "attrs": { "value": "1000" }
-    },
-    {
-      "type": "wokwi-led",
-      "id": "led2",
-      "top": -32.4,
-      "left": -92.2,
-      "attrs": { "color": "green" }
-    },
-    {
-      "type": "wokwi-resistor",
-      "id": "r2",
-      "top": 51.95,
-      "left": -96,
-      "attrs": { "value": "1000" }
-    },
-    { "type": "wokwi-dht22", "id": "dht1", "top": -9.3, "left": 129, "attrs": {} }
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 23.02, "left": -122.48, "attrs": {} }
   ],
   "connections": [
     [ "esp:TX", "$serialMonitor:RX", "", [] ],
     [ "esp:RX", "$serialMonitor:TX", "", [] ],
-    [ "led2:A", "r2:1", "green", [ "v0" ] ],
-    [ "r2:2", "esp:2", "green", [ "v0" ] ],
-    [ "led2:C", "esp:GND.1", "green", [ "v0" ] ],
-    [ "led1:A", "r1:1", "green", [ "v0" ] ],
-    [ "led1:C", "esp:GND.2", "green", [ "v0" ] ],
-    [ "r1:2", "esp:5", "green", [ "v0" ] ],
-    [ "dht1:VCC", "esp:3V3", "red", [ "v0" ] ],
-    [ "dht1:GND", "esp:GND.2", "black", [ "v0" ] ],
-    [ "dht1:SDA", "esp:15", "green", [ "v0" ] ]
+    [ "imu1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "imu1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "imu1:SCL", "esp:22", "green", [ "v96", "h48.08", "v-9.6" ] ],
+    [ "imu1:SDA", "esp:21", "green", [ "v0" ] ]
   ],
   "dependencies": {}
 }

@@ -1,51 +1,38 @@
-#include "DHT.h"
+#include <Adafruit_MPU6050.h>
+#include <Adafruit_Sensor.h>
+#include <Wire.h>
 
-#define PIN_DHT 15
-#define TIPE_DHT DHT22
+Adafruit_MPU6050 mpu;
 
-DHT dht(PIN_DHT, TIPE_DHT);
-
-int lednyala = 2;
-int ledmati = 5;
-
-void setup() {
+void setup () {
   Serial.begin(115200);
-  dht.begin();
-  pinMode(lednyala, OUTPUT);
-  pinMode(ledmati, OUTPUT);
 
-
+  if (!mpu.begin()) {
+    Serial.println("ERROR : SENSOR TIDAK TERDETEKSI");
+    while (1) {}
+  }
+  Serial.println("subsistem ADCS aktif");
 }
 
 void loop() {
-  unsigned long detik = millis() / 1000;
-  float suhu = dht.readTemperature();
-  
-  if (suhu > 30) {
-    digitalWrite(lednyala, HIGH);
-    digitalWrite(ledmati, LOW);
-    
-    Serial.print("suhu ruang mesin : ");
-    Serial.println(suhu);
-    
+  sensors_event_t a, g, temp;
+  mpu.getEvent(&a, &g, &temp);
 
-    Serial.println("PENDINGIN : NYALA");
+  float miringX = a.acceleration.x;
+  float miringY = a.acceleration.y;
 
-    delay(2000);
+  Serial.print("kemiringan X : ");
+  Serial.print(miringX);
+  Serial.print(" | kemiringan Y : ");
+  Serial.print(miringY);
 
+  if (miringX > 5.0 || miringX < -5.0 || miringY > 5.0 || miringY < -5.0) {
+    Serial.println(" -> PERINGATAN. SATELIT MIRING EKSTREM");
 
   } else {
-    digitalWrite(lednyala, LOW);
-    digitalWrite(ledmati, HIGH);
-
-    
-
-     Serial.print("suhu ruang mesin : ");
-     Serial.println(suhu);
-
-    Serial.println("PENDINGIN : MATI");
-
-    delay(2000);
+    Serial.println(" -> POSISI STABIL");
   }
-}
 
+  delay(1000);
+
+}
